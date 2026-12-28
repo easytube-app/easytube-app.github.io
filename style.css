@@ -1,24 +1,26 @@
 /* The page is the same room as in the app: every color comes from one hue, that of the song
-   on the screen. page.js changes --hue on the way down. */
-@property --hue { syntax: '<number>'; inherits: true; initial-value: 262; }
-:root {
-  --hue: 262;
+   on the screen. Each part of the page has its own (data-hue), and page.js changes only what is
+   behind them. So scrolling never paints the page again. */
+:root, main > section, .room, .get {
   --room: oklch(0.15 0.03 var(--hue));
   --raised: oklch(0.23 0.035 var(--hue));
   --light: oklch(0.85 0.12 var(--hue));
   --on-light: oklch(0.2 0.05 var(--hue));
   --text: oklch(0.975 0.01 var(--hue));
   --soft: oklch(0.82 0.03 var(--hue));
+}
+:root {
+  --hue: 262;
   --dark: #0b0c10; /* the opening */
   --edge: clamp(18px, 4.5vw, 72px);
   --wide: 1120px;
   color-scheme: dark;
   scroll-behavior: smooth;
   overflow-x: clip;
-  transition: --hue 1s;
+  background: var(--dark);
 }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; overflow-x: clip; background: var(--room); color: var(--text); font: 400 18px/1.55 'Noto Sans Hebrew', 'Segoe UI', sans-serif; }
+body { margin: 0; overflow-x: clip; color: var(--text); font: 400 18px/1.55 'Noto Sans Hebrew', 'Segoe UI', sans-serif; }
 h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -37,17 +39,21 @@ h2 + p { margin-top: 14px; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4
 .skip { position: fixed; z-index: 30; top: -80px; inset-inline-start: 16px; padding: 10px 18px; border-radius: 99px; background: #fff; color: #000; }
 .skip:focus { top: 12px; }
 
+.backdrop { position: fixed; z-index: -1; inset: 0; opacity: 0.002; will-change: opacity; transition: opacity 0.9s; }
+.backdrop.on { opacity: 1; }
+
 header { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 66px; padding-inline: var(--edge); }
-header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(var(--room) 45%, transparent); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(rgb(9 6 10 / 0.94) 40%, transparent); opacity: 0.002; will-change: opacity; transition: opacity 0.4s; pointer-events: none; }
 header.inside::before { opacity: 0.94; }
 header > div { display: flex; align-items: center; gap: 8px; }
 .brand { display: flex; align-items: center; gap: 9px; transition: opacity 0.35s; }
 .brand img { width: 34px; }
 .brand .word { width: 104px; }
-.js header:not(.inside) :is(.brand, .get) { visibility: hidden; opacity: 0; }
+.js :is(.brand, .get) { will-change: opacity; }
+.js header:not(.inside) :is(.brand, .get) { opacity: 0.002; pointer-events: none; }
 #language, .get { min-height: 44px; padding: 0 18px 2px; border-radius: 99px; font-size: 16px; }
 #language:hover { background: rgb(255 255 255 / 0.1); }
-.get { display: grid; align-items: center; background: var(--light); color: var(--on-light); font-weight: 700; text-decoration: none; transition: opacity 0.35s; }
+.get { display: grid; align-items: center; background: var(--light); color: var(--on-light); font-weight: 700; text-decoration: none; transition: opacity 0.35s, background-color 0.9s; }
 
 /* --- The opening: the button of the app, with the light that turns behind it --- */
 .hero { display: grid; justify-items: center; align-content: center; min-height: 100vh; min-height: 100svh; padding: 60px var(--edge) 34px; background: var(--dark); text-align: center; }
@@ -74,9 +80,10 @@ header > div { display: flex; align-items: center; gap: 8px; }
 /* --- Screens hanging in the room --- */
 :is(.hello, .deck, .side .text, .two, .little, .about, .steps, .windows) { position: relative; z-index: 1; } /* the light never covers the words */
 .set { width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
-.screen { position: relative; }
-.screen > img:not(.mini) { position: relative; width: 100%; border-radius: clamp(10px, 1.3vw, 18px); box-shadow: 0 30px 90px rgb(0 0 0 / 0.5); }
-.screen::before { content: ''; position: absolute; inset: -1.5%; border-radius: 60px; background: var(--glow) center / 100% 100%; filter: blur(clamp(26px, 4vw, 54px)) saturate(1.7) brightness(1.5); opacity: 0.8; }
+.screen { position: relative; container-type: inline-size; }
+.screen > img:not(.mini) { position: relative; width: 100%; border-radius: clamp(10px, 1.3vw, 18px); }
+/* The light behind a screen is a picture that is already soft, a quarter wider on each side. */
+.screen::before { content: ''; position: absolute; inset: -25cqw; background: var(--glow) center / 100% 100%; pointer-events: none; }
 .deck { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 12px 56px; align-items: end; margin-top: clamp(24px, 3vw, 38px); }
 .deck > .more { padding-bottom: 2px; text-wrap: pretty; }
 main > section:not(.open) { padding-block: clamp(76px, 10vw, 150px) 0; }
@@ -91,12 +98,19 @@ main > section:not(.open) { padding-block: clamp(76px, 10vw, 150px) 0; }
 
 /* With scrolling one flies through the button into the room, as when the app opens (page.js) */
 .flying .open { height: 330vh; height: 330svh; }
-.flying .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: var(--dark); }
-.flying :is(.hero, .room) { position: absolute; inset: 0; }
+.flying .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.flying :is(.hero, .room, .way) { position: absolute; inset: 0; }
+.way { display: none; }
+.flying .way { display: block; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.flying .hero { z-index: 3; background: none; }
+.flying .art { visibility: hidden; }
+.flying .art * { animation: none; }
+.flyer { display: none; }
+.flying .flyer { display: block; position: absolute; z-index: 1; transform-origin: 0 0; will-change: transform; }
+.flyer.screen > img { height: 100%; border-radius: var(--round); }
 .flying .hero { min-height: 0; }
-.flying .room { display: grid; align-content: center; padding-block: 58px 0; background: var(--room); }
+.flying .room { display: grid; align-content: center; padding-block: 58px 0; }
 .flying .room .set { --wide: min(1120px, calc((100svh - 312px) * 1.674)); }
-.flying .room .screen { will-change: transform; }
 .flying .room h2 { font-size: clamp(36px, min(5vw, 5.9svh), 72px); }
 .flying .room .deck { column-gap: 36px; }
 @media (max-height: 820px) and (min-width: 1001px) { .songs button { width: 68px; } }
@@ -115,7 +129,7 @@ main > section:not(.open) { padding-block: clamp(76px, 10vw, 150px) 0; }
 .words { grid-template-columns: minmax(0, 660px) minmax(0, 390px); justify-content: center; padding-inline: var(--edge); }
 
 .sizes .screen { margin-bottom: clamp(40px, 7vw, 90px); }
-.screen .mini { position: absolute; bottom: calc(-1 * clamp(26px, 5vw, 64px)); inset-inline-end: clamp(-10px, -2vw, -30px); width: 34%; border-radius: clamp(6px, 0.9vw, 12px); box-shadow: 0 18px 60px rgb(0 0 0 / 0.65); }
+.screen .mini { position: absolute; bottom: calc(-1 * clamp(26px, 5vw, 64px)); inset-inline-end: clamp(-10px, -2vw, -30px); width: 34%; border-radius: clamp(6px, 0.9vw, 12px); box-shadow: 0 12px 34px rgb(0 0 0 / 0.6); }
 .sizes .deck { grid-template-columns: minmax(0, 760px); }
 
 .two { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 90px); align-items: end; width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
@@ -203,7 +217,8 @@ footer p { max-width: 78ch; margin-top: 12px; }
   .news b { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; transition: none; }
+  :root { scroll-behavior: auto; }
+  .backdrop { transition: none; }
   .glow b, .js .glow { animation: none; }
   .main, .songs button { transition: none; }
 }
