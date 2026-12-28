@@ -1,0 +1,209 @@
+/* The page is the same room as in the app: every color comes from one hue, that of the song
+   on the screen. page.js changes --hue on the way down. */
+@property --hue { syntax: '<number>'; inherits: true; initial-value: 262; }
+:root {
+  --hue: 262;
+  --room: oklch(0.15 0.03 var(--hue));
+  --raised: oklch(0.23 0.035 var(--hue));
+  --light: oklch(0.85 0.12 var(--hue));
+  --on-light: oklch(0.2 0.05 var(--hue));
+  --text: oklch(0.975 0.01 var(--hue));
+  --soft: oklch(0.82 0.03 var(--hue));
+  --dark: #0b0c10; /* the opening */
+  --edge: clamp(18px, 4.5vw, 72px);
+  --wide: 1120px;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  transition: --hue 1s;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; overflow-x: clip; background: var(--room); color: var(--text); font: 400 18px/1.55 'Noto Sans Hebrew', 'Segoe UI', sans-serif; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; padding: 0; border: 0; background: none; cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+section { scroll-margin-top: 70px; }
+h2 { font-size: clamp(42px, 5.4vw, 76px); font-weight: 900; font-stretch: 62.5%; line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; }
+.line { text-wrap: balance; }
+h2 + p { margin-top: 14px; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; text-wrap: pretty; }
+.more { color: var(--soft); }
+.note { color: var(--soft); font-size: 15.5px; }
+.main { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 30px 8px; border-radius: 99px; background: var(--light); color: var(--on-light); font-size: 20px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: scale 0.15s, background-color 0.2s; }
+.main:hover { scale: 1.03; }
+.main:active { scale: 0.98; }
+.skip { position: fixed; z-index: 30; top: -80px; inset-inline-start: 16px; padding: 10px 18px; border-radius: 99px; background: #fff; color: #000; }
+.skip:focus { top: 12px; }
+
+header { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 66px; padding-inline: var(--edge); }
+header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(var(--room) 45%, transparent); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+header.inside::before { opacity: 0.94; }
+header > div { display: flex; align-items: center; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 9px; transition: opacity 0.35s; }
+.brand img { width: 34px; }
+.brand .word { width: 104px; }
+.js header:not(.inside) :is(.brand, .get) { visibility: hidden; opacity: 0; }
+#language, .get { min-height: 44px; padding: 0 18px 2px; border-radius: 99px; font-size: 16px; }
+#language:hover { background: rgb(255 255 255 / 0.1); }
+.get { display: grid; align-items: center; background: var(--light); color: var(--on-light); font-weight: 700; text-decoration: none; transition: opacity 0.35s; }
+
+/* --- The opening: the button of the app, with the light that turns behind it --- */
+.hero { display: grid; justify-items: center; align-content: center; min-height: 100vh; min-height: 100svh; padding: 60px var(--edge) 34px; background: var(--dark); text-align: center; }
+.art { --size: min(96svh, 860px, 158vw); position: relative; width: calc(var(--size) * 0.56); height: calc(var(--size) * 0.375); }
+.art > img { position: absolute; top: calc(var(--size) * -0.312); inset-inline: auto; left: calc(var(--size) * -0.222); width: var(--size); max-width: none; }
+/* As in the app: made four times smaller and enlarged, which looks the same and costs less. */
+.glow, .glow i { position: absolute; inset: 0; }
+.glow i { overflow: hidden; inset: 0 auto auto 0; width: 25%; height: 25%; transform-origin: 0 0; }
+.glow .near { border-radius: 14%; transform: scale(4); filter: blur(calc(var(--size) * 0.01)); }
+.glow .far { border-radius: 50%; transform: translate(-16%, -25%) scale(5.28, 6); filter: blur(calc(var(--size) * 0.024)); opacity: 0.5; }
+.glow b { position: absolute; top: 50%; left: 50%; width: 130%; aspect-ratio: 1; margin: -65%; background: conic-gradient(from 250deg, #ff7a2e, #f7a98a 13%, #7a5f9c 32%, #2c3f8f 40%, #2f7dff 50%, #b9b4f6 64%, #83588a 82%, #a8442a 92%, #ff7a2e); animation: around 9s linear infinite; }
+@keyframes around { to { transform: rotate(1turn); } }
+.js .glow { animation: lit 1.6s 0.15s both cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes lit { from { opacity: 0; transform: scale(0.72, 0.86); } }
+.hello { display: grid; justify-items: center; margin-top: clamp(30px, 6svh, 60px); }
+.hello h1 img { width: clamp(150px, 15vw, 190px); }
+.line { margin-top: 6px; font-size: clamp(27px, min(8.4vw, 40px + 2vw), 70px); font-weight: 900; font-stretch: 62.5%; line-height: 1; letter-spacing: -0.01em; }
+.line span { display: block; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; margin-top: 26px; }
+.hero .main { background: #f5f2ec; color: #14151a; }
+.other { padding: 12px 4px; font-size: 18px; text-decoration-color: rgb(255 255 255 / 0.4); }
+.hello .small { margin-top: 14px; color: #a9abb5; font-size: 16px; }
+
+/* --- Screens hanging in the room --- */
+:is(.hello, .deck, .side .text, .two, .little, .about, .steps, .windows) { position: relative; z-index: 1; } /* the light never covers the words */
+.set { width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
+.screen { position: relative; }
+.screen > img:not(.mini) { position: relative; width: 100%; border-radius: clamp(10px, 1.3vw, 18px); box-shadow: 0 30px 90px rgb(0 0 0 / 0.5); }
+.screen::before { content: ''; position: absolute; inset: -1.5%; border-radius: 60px; background: var(--glow) center / 100% 100%; filter: blur(clamp(26px, 4vw, 54px)) saturate(1.7) brightness(1.5); opacity: 0.8; }
+.deck { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 12px 56px; align-items: end; margin-top: clamp(24px, 3vw, 38px); }
+.deck > .more { padding-bottom: 2px; text-wrap: pretty; }
+main > section:not(.open) { padding-block: clamp(76px, 10vw, 150px) 0; }
+
+.room { position: relative; padding-block: 90px 0; }
+.room .deck { grid-template-columns: minmax(0, 1fr) auto; }
+.songs { display: flex; justify-content: end; gap: 12px; }
+.songs button { width: 88px; border-radius: 12px; opacity: 0.62; transition: opacity 0.2s, box-shadow 0.2s; }
+.songs button:hover { opacity: 1; }
+.songs button[aria-pressed='true'] { opacity: 1; box-shadow: 0 0 0 3px var(--room), 0 0 0 5px var(--light); }
+.songs img { border-radius: 12px; }
+
+/* With scrolling one flies through the button into the room, as when the app opens (page.js) */
+.flying .open { height: 330vh; height: 330svh; }
+.flying .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: var(--dark); }
+.flying :is(.hero, .room) { position: absolute; inset: 0; }
+.flying .hero { min-height: 0; }
+.flying .room { display: grid; align-content: center; padding-block: 58px 0; background: var(--room); }
+.flying .room .set { --wide: min(1120px, calc((100svh - 312px) * 1.674)); }
+.flying .room .screen { will-change: transform; }
+.flying .room h2 { font-size: clamp(36px, min(5vw, 5.9svh), 72px); }
+.flying .room .deck { column-gap: 36px; }
+@media (max-height: 820px) and (min-width: 1001px) { .songs button { width: 68px; } }
+
+/* --- Text beside a screen that goes out of the page --- */
+.side { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; padding-inline-start: max(var(--edge), calc((100vw - var(--wide)) / 2)); }
+.side .more { margin-top: 14px; }
+.side .screen > img { width: max(100%, 860px); max-width: none; }
+.side .screen { margin-inline-end: calc(-1 * var(--edge)); }
+.turned { grid-template-columns: minmax(0, 1fr) minmax(0, 390px); padding-inline: var(--edge) max(var(--edge), calc((100vw - var(--wide)) / 2)); }
+.turned .text { order: 2; }
+.turned .screen { margin-inline: 0; }
+.turned .screen > img { width: 100%; }
+
+/* only the words, so they are not larger than in the app */
+.words { grid-template-columns: minmax(0, 660px) minmax(0, 390px); justify-content: center; padding-inline: var(--edge); }
+
+.sizes .screen { margin-bottom: clamp(40px, 7vw, 90px); }
+.screen .mini { position: absolute; bottom: calc(-1 * clamp(26px, 5vw, 64px)); inset-inline-end: clamp(-10px, -2vw, -30px); width: 34%; border-radius: clamp(6px, 0.9vw, 12px); box-shadow: 0 18px 60px rgb(0 0 0 / 0.65); }
+.sizes .deck { grid-template-columns: minmax(0, 760px); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 90px); align-items: end; width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
+.two h2 { font-size: clamp(38px, 4.2vw, 58px); }
+.sound { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); align-items: end; }
+.sound img { border-radius: 26px; }
+.sound .more { margin-top: 12px; }
+.no img { margin-bottom: 22px; border-radius: 16px; }
+
+.little { width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
+.little ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(28px, 4vw, 56px); margin-top: 36px; }
+.little b, .little span { display: block; }
+.little b { font-size: 20px; }
+.little span { color: var(--soft); }
+
+/* --- Downloads --- */
+.downloads { width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
+h3 { font-size: 30px; font-weight: 900; font-stretch: 75%; line-height: 1.1; }
+.windows { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px 26px; align-items: center; margin-top: 36px; padding: clamp(22px, 3vw, 38px); border-radius: 26px; background: var(--raised); }
+.windows > img { width: 96px; }
+.windows h3 + p { margin-top: 6px; }
+.windows .note { grid-column: 2 / -1; max-width: 68ch; }
+.tv { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px clamp(30px, 5vw, 70px); align-items: center; margin-top: clamp(70px, 8vw, 110px); scroll-margin-top: 90px; }
+.about p { margin: 12px 0 22px; }
+.about .main { background: rgb(255 255 255 / 0.13); color: var(--text); font-size: 18px; }
+.about .main:hover { background: rgb(255 255 255 / 0.2); }
+.steps { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 14px clamp(30px, 5vw, 70px); }
+h4 { font-size: 22px; line-height: 1.25; }
+.steps h4 { grid-column: 1; }
+.steps h4 + p { grid-column: 1; color: var(--soft); }
+.steps ol { grid-area: 1 / 2 / 4; display: grid; gap: 14px; counter-reset: step; }
+.steps li { position: relative; padding-inline-start: 46px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: -3px; font-size: 30px; font-weight: 900; font-stretch: 62.5%; line-height: 1.15; color: var(--light); }
+.steps .note { grid-column: 2; }
+
+/* --- What's new --- */
+.news { width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
+.news ol { margin-top: 26px; }
+.news li { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: baseline; padding-block: 13px; }
+.news li + li { border-top: 1px solid rgb(255 255 255 / 0.09); }
+.news b { font-size: 34px; font-weight: 900; font-stretch: 62.5%; line-height: 1; direction: ltr; text-align: start; }
+[dir='rtl'] .news b { text-align: right; }
+.news li:first-child b { color: var(--light); }
+.news details ol { margin-top: 4px; }
+.news details li:first-child b { color: inherit; }
+summary { width: max-content; padding: 14px 0; color: var(--soft); cursor: pointer; }
+.news > a { display: inline-block; padding: 8px 0; color: var(--soft); }
+
+footer { width: min(100% - 2 * var(--edge), var(--wide)); margin: clamp(80px, 9vw, 130px) auto 0; padding: 30px 0 56px; border-top: 1px solid rgb(255 255 255 / 0.12); color: var(--soft); font-size: 15px; }
+footer img { width: 130px; }
+footer p { max-width: 78ch; margin-top: 12px; }
+
+@media (max-width: 1000px) {
+  .deck, .room .deck { grid-template-columns: minmax(0, 1fr); }
+  .songs { justify-content: start; }
+  .flying .room .set { --wide: min(1120px, calc((100svh - 350px) * 1.674)); }
+  .two, .tv, .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps ol, .steps .note { grid-area: auto; }
+  .two { gap: 90px; }
+  .no { max-width: 560px; }
+  .little ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .side, .turned, .words { grid-template-columns: minmax(0, 1fr); padding-inline: var(--edge); }
+  .turned .text { order: 0; }
+  .side .screen, .turned .screen { margin-inline: 0; }
+  /* On a phone a whole window is too small to read, so the part that matters is shown. */
+  .screen.close > img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; }
+  .screen.wide > img { aspect-ratio: 6 / 5; }
+  [dir='rtl'] .from-start > img { object-position: right top; }
+  [dir='ltr'] .from-start > img { object-position: left top; }
+  .flying .room .set { --wide: 100%; }
+  .songs { gap: 10px; }
+  .songs button { width: calc(25% - 8px); max-width: 88px; }
+  .screen .mini { width: 46%; inset-inline-end: -6px; }
+  .sound { grid-template-columns: minmax(0, 1fr); }
+  .sound img { max-width: 330px; }
+  .little ul { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .windows { grid-template-columns: auto minmax(0, 1fr); }
+  .windows > img { width: 60px; }
+  .windows :is(.main, .note) { grid-column: 1 / -1; }
+  .windows > div { align-self: center; }
+  .news li { grid-template-columns: 84px minmax(0, 1fr); }
+  .news b { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; transition: none; }
+  .glow b, .js .glow { animation: none; }
+  .main, .songs button { transition: none; }
+}

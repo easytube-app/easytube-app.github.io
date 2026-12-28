@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyTube: מוזיקה וקליפים בלי פרסומות</title>
+<meta name="description" content="נגן מוזיקה חינמי ל־Windows: שירים וקליפים בלי פרסומות, בחדר שכל שיר מאיר באור שלו.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyTube">
+<meta property="og:title" content="EasyTube: מוזיקה וקליפים בלי פרסומות">
+<meta property="og:description" content="הורדה חינם ל־Windows. קובץ אחד, בלי התקנה.">
+<meta property="og:url" content="https://easytube-app.github.io/">
+<meta property="og:image" content="https://easytube-app.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" as="image" href="img/button.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wdth,wght@62.5..100,300..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#download" data-en="Skip to the downloads">דילוג להורדות</a>
+
+<header>
+  <a class="brand" href="#top" aria-label="EasyTube"><img src="img/icon.png" alt="" width="34" height="34"><img class="word" src="img/word.webp" alt="" width="104" height="32"></a>
+  <div>
+    <a class="get" href="#download" data-en="Download">הורדה</a>
+    <button type="button" id="language" lang="en" dir="ltr">English</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="open" aria-label="EasyTube">
+  <div class="stage">
+    <div class="hero">
+      <div class="art" aria-hidden="true">
+        <div class="glow"><i class="far"><b></b></i><i class="near"><b></b></i></div>
+        <img src="img/button.webp" alt="" width="1080" height="1080">
+      </div>
+      <div class="hello">
+        <h1><img src="img/word.webp" alt="EasyTube" width="911" height="280"></h1>
+        <p class="line"><span data-en="Music and videos without ads,">מוזיקה וקליפים בלי פרסומות,</span> <span data-en="in a room lit by the song.">בחדר שהשיר מאיר.</span></p>
+        <div class="ways">
+          <a class="main" data-file="exe" href="https://github.com/easytube-app/easytube/releases/latest/download/EasyTube.exe" data-en="Download for Windows">הורדה ל־Windows</a>
+          <a class="other" href="#tv" data-en="For LG TVs">לטלוויזיות LG</a>
+        </div>
+        <p class="small" data-en="Free. One file of 95 MB, nothing to install.">בחינם. קובץ אחד של ⁦95 MB⁩, בלי התקנה.</p>
+      </div>
+    </div>
+
+    <div class="room" id="room" data-hue="22">
+      <div class="set">
+        <div class="screen" style="--glow: url(img/glow-spring.webp)">
+          <img id="song" src="img/spring-he.webp" srcset="img/spring-he-s.webp 960w, img/spring-he.webp 1920w" sizes="(max-width: 1200px) 94vw, 1120px" width="1920" height="1147" alt="המסך של EasyTube: סרטון באמצע, השיר הבא בצד, וכל החדר צבוע בצבעים שלו" data-en-alt="EasyTube: a video in the middle, the next song beside it, and the whole room in its colors">
+        </div>
+        <div class="deck">
+          <div>
+            <h2 data-en="Every song lights the room">כל שיר מאיר את החדר</h2>
+            <p data-en="The light comes from the video itself and moves with the bass. Pick another song and see.">האור מגיע מהסרטון עצמו, וזז עם הבס. אפשר להחליף שיר ולראות.</p>
+          </div>
+          <div class="songs" role="group" aria-label="החלפת שיר" data-en-label="Change the song">
+            <button type="button" data-song="spring" data-hue="22" aria-pressed="true" aria-label="Spring"><img src="img/thumb-spring.webp" alt="" width="320" height="180"></button>
+            <button type="button" data-song="ocean" data-hue="250" aria-pressed="false" aria-label="Perpetual Ocean"><img src="img/thumb-ocean.webp" alt="" width="320" height="180"></button>
+            <button type="button" data-song="sun" data-hue="78" aria-pressed="false" aria-label="Fiery Looping Rain"><img src="img/thumb-sun.webp" alt="" width="320" height="180"></button>
+            <button type="button" data-song="teal" data-hue="178" aria-pressed="false" aria-label="Coffee Run"><img src="img/thumb-teal.webp" alt="" width="320" height="180"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="side turned words" data-hue="58">
+  <div class="text">
+    <h2 data-en="The words sing along">המילים שרות איתך</h2>
+    <p data-en="The line that is sung now lights up, and the rest moves by itself.">השורה ששרים עכשיו נדלקת, והשאר זז לבד.</p>
+    <p class="more" data-en="Prefer subtitles over the video? They come word by word. Drag them anywhere, and make them larger with the mouse wheel.">מעדיפים כתוביות על הסרטון? הן מגיעות מילה במילה, אפשר לגרור אותן לכל מקום ולהגדיל עם גלגלת העכבר.</p>
+  </div>
+  <div class="screen" style="--glow: url(img/glow-words.webp)">
+    <img loading="lazy" src="img/words-he.webp" width="1358" height="1078" alt="המילים של אדון עולם, והשורה ששרים עכשיו מוארת" data-en-alt="The words of Adon Olam, with the line that is sung now lit up">
+  </div>
+</section>
+
+<section class="side" data-hue="35">
+  <div class="text">
+    <h2 data-en="Just start typing">פשוט מתחילים להקליד</h2>
+    <p data-en="From anywhere in the app, without a click first. Enter plays.">מכל מקום באפליקציה, בלי ללחוץ על כלום קודם. Enter מנגן.</p>
+    <p class="more" data-en="Filter by songs, videos, live shows, albums or artists.">אפשר לסנן לשירים, קליפים, הופעות, אלבומים או אמנים.</p>
+  </div>
+  <div class="screen close from-start" style="--glow: url(img/glow-search.webp)">
+    <img loading="lazy" src="img/search-he.webp" srcset="img/search-he-s.webp 960w, img/search-he.webp 1920w" sizes="(max-width: 700px) 180vw, 1000px" width="1920" height="1147" alt="חיפוש של בטהובן, מסונן לשירים" data-en-alt="A search for Beethoven, filtered to songs">
+  </div>
+</section>
+
+<section class="set" data-hue="30">
+  <div class="screen close wide from-start" style="--glow: url(img/glow-artist.webp)">
+    <img loading="lazy" src="img/artist-he.webp" srcset="img/artist-he-s.webp 960w, img/artist-he.webp 1920w" sizes="(max-width: 700px) 180vw, (max-width: 1200px) 94vw, 1120px" width="1920" height="1147" alt="העמוד של בטהובן: תמונה גדולה והשירים הכי מושמעים" data-en-alt="Beethoven’s page: a large picture and the most played pieces">
+  </div>
+  <div class="deck">
+    <div>
+      <h2 data-en="A home for every artist">לכל אמן יש בית</h2>
+      <p data-en="The most played songs, videos, albums, singles and live shows, on one page.">הלהיטים, הקליפים, האלבומים, הסינגלים וההופעות, בעמוד אחד.</p>
+    </div>
+    <p class="more" data-en="An album opens in its own order, and plays from start to end.">אלבום נפתח לפי הסדר שלו, ומתנגן מההתחלה ועד הסוף.</p>
+  </div>
+</section>
+
+<section class="side turned" data-hue="8">
+  <div class="text">
+    <h2 data-en="A playlist for every mood">פלייליסט לכל מצב רוח</h2>
+    <p data-en="Sort by workout, driving, calm, or a category of your own. Under every list wait songs that go well with it.">מסדרים לפי אימון, נסיעה, רגוע, או קטגוריה משלכם. מתחת לכל רשימה מחכים שירים שמתאימים לה.</p>
+    <p class="more" data-en="Already have one on YouTube? Paste its link, and it is here.">כבר יש לכם פלייליסט ב־YouTube? מדביקים את הקישור, והוא כאן.</p>
+  </div>
+  <div class="screen close from-start" style="--glow: url(img/glow-library.webp)">
+    <img loading="lazy" src="img/library-he.webp" srcset="img/library-he-s.webp 960w, img/library-he.webp 1920w" sizes="(max-width: 700px) 180vw, 1000px" width="1920" height="1147" alt="הספרייה: פלייליסטים לפי קטגוריה, ושירים שמתאימים לפלייליסט ערב שקט" data-en-alt="The library: playlists by category, and songs that go well with the Quiet evening playlist">
+  </div>
+</section>
+
+<section class="set sizes" data-hue="50">
+  <div class="screen" style="--glow: url(img/glow-big.webp)">
+    <img loading="lazy" src="img/big.webp" srcset="img/big-s.webp 960w, img/big.webp 1920w" sizes="(max-width: 1200px) 94vw, 1120px" width="1920" height="1080" alt="סרטון על כל המסך, עם כתובית" data-en-alt="A video on the whole screen, with a subtitle">
+    <img class="mini" loading="lazy" src="img/mini-he.webp" width="766" height="432" alt="הנגן הקטן, עם כפתורי ניגון" data-en-alt="The small player, with its buttons">
+  </div>
+  <div class="deck">
+    <div>
+      <h2 data-en="As big as the wall, or in the corner">על כל הקיר, או בפינה</h2>
+      <p data-en="Double-click for the whole screen, up to 4K. The small player stays above every other window while you work.">לחיצה כפולה פותחת מסך מלא, עד 4K. הנגן הקטן נשאר מעל כל החלונות בזמן שעובדים.</p>
+    </div>
+  </div>
+</section>
+
+<section class="two" data-hue="250">
+  <div class="sound">
+    <img loading="lazy" src="img/panel-he.webp" width="880" height="866" alt="חלון הצליל: גרף חי ושישה סוגי צליל" data-en-alt="The sound panel: a live graph and six kinds of sound">
+    <div>
+      <h2 data-en="As loud as it was recorded">בעוצמה שבה הוקלט</h2>
+      <p data-en="YouTube turns most songs down. Here they get back the strength they were recorded with, and the peaks stay clean.">YouTube מנמיך את רוב השירים. כאן הם מקבלים בחזרה את העוצמה שבה הוקלטו, והשיאים נשארים נקיים.</p>
+      <p class="more" data-en="With six kinds of sound, from big bass to night.">ויש שישה סוגי צליל, מבס חזק ועד לילה.</p>
+    </div>
+  </div>
+  <div class="no">
+    <img loading="lazy" src="img/toast-he.webp" width="1200" height="560" alt="הודעה: לא נציע יותר את Coffee Run, עם כפתור ביטול" data-en-alt="A message: Won’t offer Coffee Run again, with an Undo button">
+    <h2 data-en="“Dislike” means it">״לא אהבתי״, ובאמת</h2>
+    <p data-en="One press skips the song, and it never comes back in the recommendations. Changed your mind? Undo.">לחיצה אחת מדלגת על השיר, והוא לא חוזר להמלצות. התחרטתם? יש ביטול.</p>
+  </div>
+</section>
+
+<section class="little" data-hue="250">
+  <h2 data-en="And the little things">וגם הדברים הקטנים</h2>
+  <ul>
+    <li><b data-en="The wheel changes the song">גלגלת מחליפה שיר</b><span data-en="Down for the next one, up for the one before.">למטה לשיר הבא, למעלה לקודם.</span></li>
+    <li><b data-en="Straight to the music">ישר למוזיקה</b><span data-en="Intros, sponsors and parts without music are skipped by themselves, where they are known.">פתיחים, חסויות וקטעים בלי מוזיקה מדולגים לבד, איפה שהם מסומנים.</span></li>
+    <li><b data-en="Back to where you stopped">חוזרים לאיפה שעצרתם</b><span data-en="Long videos wait at the minute you left them.">סרטונים ארוכים מחכים בדקה שבה עזבתם.</span></li>
+    <li><b data-en="A home that knows you">בית שמכיר אתכם</b><span data-en="Songs by taste, by genre, and what is hot in Israel now.">שירים לפי הטעם, לפי ז׳אנר, ומה שחם בישראל עכשיו.</span></li>
+    <li><b data-en="It repairs itself">מתקנת את עצמה</b><span data-en="If an ad gets in, it is muted, and the app looks for another way to block it.">אם פרסומת בכל זאת עוברת, היא מושתקת, והאפליקציה מחפשת דרך אחרת לחסום.</span></li>
+    <li><b data-en="It updates by itself">מתעדכנת לבד</b><span data-en="A new version comes in the background, and waits for the next start.">גרסה חדשה מגיעה ברקע, ומחכה להפעלה הבאה.</span></li>
+  </ul>
+</section>
+
+<section class="downloads" id="download" data-hue="262">
+  <h2 data-en="Ready? One file">מוכנים? קובץ אחד</h2>
+  <div class="windows">
+    <img src="img/icon.png" alt="" width="96" height="96">
+    <div>
+      <h3 data-en="For Windows">למחשב</h3>
+      <p><span data-en="Windows 10 and 11.">⁦Windows 10⁩ ו־11.</span> <span data-en="Version">גרסה</span> <span class="version">1.3.2</span>, <span dir="ltr"><span class="exe-size">95</span> MB</span>. <span data-en="Nothing to install: open it, and it plays.">בלי התקנה: פותחים, והיא מנגנת.</span></p>
+    </div>
+    <a class="main" data-file="exe" href="https://github.com/easytube-app/easytube/releases/latest/download/EasyTube.exe" data-en="Download EasyTube.exe">הורדת EasyTube.exe</a>
+    <p class="note" data-en="On the first start Windows may say it doesn’t know the app, because it isn’t signed with a paid certificate. Press “More info” and then “Run anyway”.">בפעם הראשונה Windows עלול להגיד שהוא לא מכיר את האפליקציה, כי היא לא חתומה בתעודה בתשלום. לוחצים על ״מידע נוסף״ ואז על ״הפעל בכל זאת״.</p>
+  </div>
+
+  <div class="tv" id="tv">
+    <div class="screen" style="--glow: url(img/glow-tv.webp)">
+      <img loading="lazy" src="img/tv-he.webp" srcset="img/tv-he-s.webp 960w, img/tv-he.webp 1920w" sizes="(max-width: 900px) 94vw, 620px" width="1920" height="1080" alt="גרסת הטלוויזיה, כפי שהיא נראית בהדמיה על מחשב" data-en-alt="The TV version, as it looks in a simulation on a computer">
+    </div>
+    <div class="about">
+      <h3 data-en="For LG TVs, a trial version">לטלוויזיות LG, גרסת ניסיון</h3>
+      <p data-en="The same room, with the remote. It is still new, and we haven’t confirmed yet that it runs smoothly on a real TV. The picture is from a simulation on a computer.">אותו חדר, עם השלט. היא עוד חדשה, ולא אישרנו עדיין שהיא רצה חלק על טלוויזיה אמיתית. התמונה היא מהדמיה על מחשב.</p>
+      <a class="main" data-file="ipk" href="https://github.com/easytube-app/easytube/releases/download/v1.3.2/easytube-tv-1.3.2.ipk" data-en="Download for LG TV (.ipk)">הורדה לטלוויזיית ⁦LG (.ipk)⁩</a>
+    </div>
+    <div class="steps">
+      <h4 data-en="How to install it on the TV">איך מתקינים בטלוויזיה</h4>
+      <p data-en="It takes a computer on the same network, and a little patience the first time.">צריך מחשב באותה רשת, וקצת סבלנות בפעם הראשונה.</p>
+      <ol>
+        <li><span data-en="Open a free account on ">פותחים חשבון חינמי ב־</span><a href="https://webostv.developer.lge.com/" data-en="LG’s site for developers">אתר המפתחים של LG</a>.</li>
+        <li data-en="On the TV, install “Developer Mode” from LG’s app store, sign in, and turn on “Dev Mode Status”. The TV restarts.">בטלוויזיה מתקינים מחנות האפליקציות את Developer Mode, מתחברים, ומדליקים Dev Mode Status. הטלוויזיה תופעל מחדש.</li>
+        <li data-en="Open Developer Mode again and turn on “Key Server”.">פותחים שוב את Developer Mode ומדליקים Key Server.</li>
+        <li><span data-en="On the computer, install">במחשב מתקינים את</span> <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a> <span data-en="and add the TV in it, with the code that Developer Mode shows.">ומוסיפים בו את הטלוויזיה, עם הקוד שמופיע ב־Developer Mode.</span></li>
+        <li data-en="Choose to install an app there, and pick the .ipk file you downloaded.">בוחרים שם התקנת אפליקציה, ואת קובץ ה־⁦.ipk⁩ שהורדתם.</li>
+      </ol>
+      <p class="note" data-en="Developer Mode is limited in time, about 1,000 hours. Press “Extend” in it every few weeks. If the time runs out, the TV removes the app and it has to be installed again.">מצב המפתחים מוגבל בזמן, בערך 1,000 שעות. פעם בכמה שבועות לוחצים בו על Extend. אם הזמן נגמר, הטלוויזיה מסירה את האפליקציה וצריך להתקין שוב.</p>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news" data-hue="262">
+  <h2 data-en="What’s new">מה חדש</h2>
+  <ol id="versions">
+    <li data-version="1.3.2"><b>1.3.2</b><p data-en="The next song starts at once, and the TV version is easier with the remote.">השיר הבא מתחיל מיד, ונוח יותר עם השלט בטלוויזיה.</p></li>
+    <li><b>1.3.1</b><p data-en="A lighter TV version, made to run more smoothly.">גרסת טלוויזיה קלה יותר, כדי שתרוץ חלק יותר.</p></li>
+    <li><b>1.3.0</b><p data-en="Songs play as loud as they were recorded.">שירים מתנגנים בעוצמה שבה הוקלטו.</p></li>
+    <li><b>1.2.1</b><p data-en="A new opening, with a light that turns around the button.">פתיחה חדשה, עם אור שמסתובב סביב הכפתור.</p></li>
+    <li><b>1.2.0</b><p data-en="Your own playlists, artist pages, and filters in the search.">פלייליסטים משלכם, עמודי אמנים וסינון בחיפוש.</p></li>
+    <li><b>1.1.0</b><p data-en="A dislike button: it skips, and the song isn’t offered again.">כפתור ״לא אהבתי״: מדלג, והשיר לא יוצע שוב.</p></li>
+    <li><b>1.0.0</b><p data-en="A new name and a new icon: EasyTube.">שם חדש ואייקון חדש: EasyTube.</p></li>
+  </ol>
+  <details>
+    <summary data-en="Earlier versions">גרסאות קודמות</summary>
+    <ol>
+      <li><b>0.9</b><p data-en="Playlists from YouTube, a short tour, and a first version for LG TVs.">פלייליסטים מ־YouTube, סיור קצר, וגרסה ראשונה לטלוויזיות LG.</p></li>
+      <li><b>0.8</b><p data-en="Subtitles over the video, word by word, in time with the singing.">כתוביות על הסרטון, מילה במילה, בזמן ששרים.</p></li>
+      <li><b>0.7</b><p data-en="A home with ideas and genres, a real queue, and going on from where you stopped.">מסך בית עם הצעות וז׳אנרים, תור אמיתי, והמשך מאיפה שעצרתם.</p></li>
+      <li><b>0.6</b><p data-en="The first version for friends, updates by themselves, and words that follow the song.">הגרסה הראשונה לחברים, עדכונים לבד, ומילים שזזות עם השיר.</p></li>
+    </ol>
+  </details>
+  <a href="https://github.com/easytube-app/easytube/releases" data-en="The downloads on GitHub">ההורדות ב־GitHub</a>
+</section>
+</main>
+
+<footer>
+  <img src="img/word.webp" alt="EasyTube" width="130" height="40">
+  <p data-en="EasyTube is an independent app. It is not connected to YouTube, Google or LG, and is not endorsed by them. Their names belong to them.">EasyTube היא אפליקציה עצמאית. היא לא קשורה ל־YouTube, ל־Google או ל־LG, ולא מטעמן. השמות שייכים לבעליהם.</p>
+  <p><span data-en="Seen in the pictures:">בתמונות רואים:</span> <span dir="ltr">Spring, Coffee Run, Sintel, Caminandes (© Blender Foundation, <a href="https://studio.blender.org/films/">CC BY</a>)</span> <span data-en="and videos by NASA. They have no connection to the app.">וסרטונים של NASA. אין להם קשר לאפליקציה.</span></p>
+</footer>
+
+<script src="page.js"></script>
+</body>
+</html>
