@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלחו לך שיר · EasyTube</title>
+<meta name="description" content="לחיצה אחת, והוא מתנגן בלי פרסומות.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyTube">
+<meta property="og:title" content="שלחו לך שיר ב־EasyTube">
+<meta property="og:description" content="לחיצה אחת, והוא מתנגן בלי פרסומות.">
+<meta property="og:image" content="https://easytube-app.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/icon-s.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wdth,wght@62.5..100,300..900&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: 24px; overflow: hidden; background: #0b0c10; color: #f5f6f8; font: 400 18px/1.5 'Noto Sans Hebrew', system-ui, sans-serif; text-align: center; }
+/* The room is lit by the picture of the song, as in the app. */
+#light { position: fixed; z-index: -1; inset: -12%; background: center / cover; filter: blur(70px) saturate(1.5) brightness(0.42); opacity: 0; transition: opacity 0.8s; }
+#light.on { opacity: 1; }
+main { display: grid; justify-items: center; gap: 22px; width: min(640px, 100%); }
+.word { width: 150px; height: auto; margin-bottom: 4px; }
+#cover { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: #17181d; object-fit: cover; box-shadow: 0 34px 100px rgb(0 0 0 / 0.6); }
+h1 { font-size: clamp(34px, 8vw, 56px); font-weight: 900; font-stretch: 62.5%; line-height: 1; }
+p { max-width: 30em; color: #c5c9d2; }
+.open { display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 38px 0 34px; border-radius: 99px; background: #f5f6f8; color: #101116; font-size: 22px; font-weight: 800; text-decoration: none; transition: transform 0.15s; }
+.open:hover { transform: scale(1.03); }
+.open svg { width: 24px; height: 24px; fill: currentColor; }
+.more { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; }
+.more a { padding: 8px 0; color: #dfe2e8; text-underline-offset: 5px; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="light" aria-hidden="true"></div>
+<main>
+  <a href="../" aria-label="EasyTube"><img class="word" src="../img/word.webp" alt="EasyTube" width="911" height="280"></a>
+  <img id="cover" alt="" hidden>
+  <h1 id="title">שלחו לך שיר</h1>
+  <a class="open" id="open" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>לנגן ב־EasyTube</a>
+  <p id="help" hidden></p>
+  <div class="more"><a id="get" href="../#download">עוד אין לך EasyTube? להורדה בחינם</a></div>
+</main>
+<script>
+// Only the id of the video is in the address, after the #, so it isn't sent to anybody.
+const id = /^#([\w-]{11})$/.exec(location.hash)?.[1];
+const byId = (name) => document.getElementById(name);
+const isWindows = /Windows/.test(navigator.userAgent);
+if (!id) byId('title').textContent = 'השיר לא נמצא';
+else {
+  const cover = byId('cover');
+  const picture = (size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+  cover.hidden = false;
+  cover.addEventListener('load', () => {
+    if (cover.naturalWidth <= 120) return (cover.src = picture('mqdefault'));
+    byId('light').style.backgroundImage = `url(${cover.src})`;
+    byId('light').classList.add('on');
+  });
+  cover.addEventListener('error', () => (cover.src = picture('mqdefault')), { once: true });
+  cover.src = picture('maxresdefault');
+  byId('open').href = `easytube://song/${id}`;
+  byId('open').hidden = !isWindows;
+  byId('help').hidden = isWindows;
+  if (!isWindows) byId('help').textContent = 'EasyTube היא אפליקציה למחשב. צריך לפתוח את הקישור הזה במחשב, והשיר יתנגן.';
+  // Whoever has the app gets the song at once. The browser asks first, and the button is there too.
+  if (isWindows) setTimeout(() => (location.href = byId('open').href), 700);
+  // The app doesn't answer a page. If nothing happened, this helps.
+  byId('open').addEventListener('click', () => setTimeout(() => {
+    if (!document.hasFocus()) return;
+    byId('help').textContent = 'לא נפתח? צריך להוריד את EasyTube ולפתוח אותה פעם אחת, ואז ללחוץ שוב.';
+    byId('help').hidden = false;
+  }, 2500));
+}
+addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>
