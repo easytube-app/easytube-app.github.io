@@ -46,7 +46,7 @@ a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; border-radius: 8
   <p>רואים מה החבר שומע עכשיו, ושומעים את זה יחד: אותו שיר, באותו רגע, כל אחד בבית שלו.</p>
   <strong class="code" id="code" dir="ltr" hidden></strong>
   <a class="open" id="open" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>לפתוח ב־EasyTube</a>
-  <p id="tv" hidden>בטלוויזיה: פותחים ״חברים״ ב־EasyTube, לוחצים ״יש לי קוד״ וכותבים את הקוד הזה.</p>
+  <p id="tv" hidden>בטלוויזיה: נכנסים ל״חברים״ ב־EasyTube, לוחצים ״יש לי קוד״ וכותבים את הקוד הזה עם השלט.</p>
   <p id="help" hidden></p>
   <div class="more"><a id="get" href="../#download">עוד אין לך EasyTube? להורדה בחינם</a></div>
 </main>
@@ -63,7 +63,7 @@ else {
   byId('open').href = `easytube://friend/${code}`;
   byId('open').hidden = !isWindows;
   byId('help').hidden = isWindows;
-  if (!isWindows) byId('help').textContent = 'EasyTube היא אפליקציה למחשב ולטלוויזיה. את הקישור הזה צריך לפתוח במחשב.';
+  if (!isWindows) byId('help').textContent = 'במחשב: פותחים שם את הקישור הזה, והוא נפתח ישר ב־EasyTube.';
   // Whoever has the app gets it at once. The browser asks first, and the button is there too.
   if (isWindows) setTimeout(() => (location.href = byId('open').href), 700);
   // The app doesn't answer a page. If nothing happened, this helps.
